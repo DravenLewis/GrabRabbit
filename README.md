@@ -70,14 +70,20 @@ The checked-in build files are currently aimed at **Windows x64 with MinGW**.
 - `premake5`
 - `mingw32-make`
 - `g++` / `gcc`
-- the sibling `../lib` directory expected by `premake5.lua`
+- a dependency root containing `json`, `SDL3`, `glad`, and `dearimgui`
 
-The local Premake script expects these dependency locations relative to this folder:
+`premake5.lua` will resolve the dependency root from:
 
-- `../lib/json`
-- `../lib/SDL3/x86_64-w64-mingw32`
-- `../lib/glad`
-- `../lib/dearimgui`
+- `GRABRABBIT_LIB_ROOT`
+- `../lib`
+- `../RenderingThing/lib`
+
+Within that root it expects:
+
+- `<root>/json`
+- `<root>/SDL3/x86_64-w64-mingw32`
+- `<root>/glad`
+- `<root>/dearimgui`
 
 ### Build
 

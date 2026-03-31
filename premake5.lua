@@ -3,9 +3,41 @@ workspace "GrabRabbit"
     architecture "x64"
     startproject "GrabRabbitDemo"
 
+local function hasRequiredLibraries(root)
+    if not root or root == "" then
+        return false
+    end
+
+    return os.isdir(("%s/json"):format(root))
+       and os.isdir(("%s/glad"):format(root))
+       and os.isdir(("%s/dearimgui"):format(root))
+       and os.isdir(("%s/SDL3"):format(root))
+end
+
+local function resolveLibraryRoot()
+    local envRoot = os.getenv("GRABRABBIT_LIB_ROOT")
+    if hasRequiredLibraries(envRoot) then
+        return envRoot
+    end
+
+    local candidates = {
+        "../lib",
+        "../RenderingThing/lib",
+        "C:/Users/Developer/Desktop/RenderingThing/lib",
+        "C:/Users/Developer/Desktop/RenderThingy/lib"
+    }
+
+    for _, candidate in ipairs(candidates) do
+        if hasRequiredLibraries(candidate) then
+            return candidate
+        end
+    end
+
+    error("Unable to locate GrabRabbit dependencies. Set GRABRABBIT_LIB_ROOT or place libs in ../lib or ../RenderingThing/lib.")
+end
+
 -- Libraries ---------------------------------------------------------------------------------------------------
--- Place Holder Library Location, Place yours here, make it whatever you like.
-local libraryRoot = "C:/Users/Developer/Desktop/RenderThingy/lib"
+local libraryRoot = resolveLibraryRoot()
 
 -- Library Locations Within the Library Root, change these to whatever you need.
 local gladRoot = ("%s/glad"):format(libraryRoot);
