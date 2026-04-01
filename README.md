@@ -75,8 +75,6 @@ The checked-in build files are currently aimed at **Windows x64 with MinGW**.
 `premake5.lua` will resolve the dependency root from:
 
 - `GRABRABBIT_LIB_ROOT`
-- `../lib`
-- `../RenderingThing/lib`
 
 Within that root it expects:
 
